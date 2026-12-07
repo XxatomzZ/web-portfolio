@@ -87,28 +87,68 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
 // current project content tabs (homepage)
 const tabs = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".content-panel");
+const projectImage = document.getElementById("project-image");
+
+// images associated with each tab
+const projectImages = {
+    overview: {
+        src: "images/homepage-images/saturn-atm.jpg",
+        alt: "Image of Saturns atmosphere",
+        caption: "An image of Saturn's atmosphere, captured by NASA's Cassini spacecraft on October 30th, 2006."
+    },
+    process: {
+        src: "images/homepage-images/earth-atm.png",
+        alt: "Composition of Earths atmosphere",
+        caption: "A breakdown of the chemical composition of Earths atmosphere at various distances above the surface."
+    },
+    results: {
+        src: "images/homepage-images/atm-comp-vem.png",
+        alt: "Atmospheric composition of Earth, Venus, and Mars",
+        caption: "A comparison of the most prominent atmospheric composition of Venus, Earth, and Mars."
+    }
+};
+// preload all project images
+Object.values(projectImages).forEach(image => {
+    const preloadImage = new Image();
+    preloadImage.src = image.src;
+});
 
 tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    // remove active state from all tabs
-    tabs.forEach(tab => {
-      tab.classList.remove("active");
+    tab.addEventListener("click", () => {
+
+        // remove active state from all tabs
+        tabs.forEach(tab => {
+            tab.classList.remove("active");
+        });
+        // add active state to clicked tab
+        tab.classList.add("active");
+        // get the clicked panel
+        const tabName = tab.dataset.tab;
+        // hide all panels
+        panels.forEach(panel => {
+            panel.classList.remove("active");
+        });
+        // show selected panel
+        document
+            .getElementById(tabName)
+            .classList.add("active");
+
+        // update image and caption
+        const newImage = projectImages[tabName];
+
+        projectImage.src = newImage.src;
+        projectImage.alt = newImage.alt;
+
+        document.getElementById("image-caption").textContent =
+            newImage.caption;
+
     });
-    // add active state to clicked tab
-    tab.classList.add("active");
-    // get the clicked panel
-    const tabName = tab.dataset.tab;
-    // hide all panels
-    panels.forEach(panel => {
-      panel.classList.remove("active");
-    });
-    // show only selected panel
-    document
-      .getElementById(tabName)
-      .classList.add("active");
-  });
 });
+
+
+
 
